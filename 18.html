@@ -1547,6 +1547,16 @@ https://bs-newsletter.vercel.app/18.html</div>
     }
   }
   function tapClap(e) {
+    var dNameCheck = (localStorage.getItem('bs18_dealer') || '').trim();
+    var hasStamped = (localStorage.getItem('bs18_top') === '1' || localStorage.getItem('bs18_bot') === '1');
+    if (!dNameCheck || !hasStamped) {
+      var msgEl = document.getElementById('clapMsg') || document.getElementById('clapNote');
+      if (msgEl) { msgEl.style.display = 'block'; msgEl.textContent = '먼저 대리점명을 입력하고 출석 도장을 찍어 주셔야 응원 박수가 올라가요! 😊'; }
+      else { alert('먼저 대리점명을 입력하고 출석 도장을 찍어 주시면 응원 박수가 올라가요! 😊'); }
+      var inp = document.getElementById('dealerInputTop') || document.getElementById('dealerInputBottom') || document.querySelector('input[type="text"]');
+      if (inp) { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function(){ try { inp.focus(); } catch(err){} }, 450); }
+      return;
+    }
     var c = 0;
     try { c = parseInt(localStorage.getItem('bs18_claps') || '0', 10) + 1; localStorage.setItem('bs18_claps', String(c)); } catch (err) { c++; }
     if (clapRemote) { clapTotal += 1; showClapCount(clapTotal); } else { showClapCount(c); }
