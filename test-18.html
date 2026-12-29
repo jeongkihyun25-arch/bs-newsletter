@@ -1268,6 +1268,32 @@ https://bs-newsletter.vercel.app/test-18.html</div>
 </div>
 
 <script>
+  // 출석체크(2/2) 서버 전송 — 관제 대시보드(check-news-letter)와 동일한 GAS API_URL
+  var API_URL = "https://script.google.com/macros/s/AKfycbwA-GHQNdj_WmRliQECvSUaFU_iP5khpERtjtuajIGqaVFRy6A_embtUMMMnEfuHNTaNQ/exec";
+  var quizTopOk = false;
+  var quizBotOk = false;
+  try { quizTopOk = localStorage.getItem('bs18_quiz_top') === '1'; quizBotOk = localStorage.getItem('bs18_quiz_bot') === '1'; } catch (e) {}
+  function markQuiz(kind) {
+    try {
+      if (kind === 'top') { quizTopOk = true; localStorage.setItem('bs18_quiz_top', '1'); }
+      if (kind === 'bot') { quizBotOk = true; localStorage.setItem('bs18_quiz_bot', '1'); }
+    } catch (e) {
+      if (kind === 'top') quizTopOk = true;
+      if (kind === 'bot') quizBotOk = true;
+    }
+  }
+  function sendAttendance(step, dealer) {
+    try {
+      var params = 'action=attend'
+        + '&issue=18'
+        + '&dealer=' + encodeURIComponent(dealer || '')
+        + '&step=' + encodeURIComponent(step)
+        + '&quizTop=' + (quizTopOk ? 1 : 0)
+        + '&quizBot=' + (quizBotOk ? 1 : 0)
+        + '&ts=' + encodeURIComponent(new Date().toISOString());
+      fetch(API_URL + '?' + params, { method: 'GET', mode: 'no-cors' }).catch(function(){});
+    } catch (e) {}
+  }
   function showToast(msg) {
     var t = document.getElementById('toast');
     if (!t) return;
@@ -1338,6 +1364,7 @@ https://bs-newsletter.vercel.app/test-18.html</div>
     box.querySelectorAll('.quiz-btn').forEach(function(b) { b.classList.remove('right', 'wrong'); });
     var res = document.getElementById('quizResult');
     if (isRight) {
+      markQuiz('bot');
       btn.classList.add('right');
       res.className = 'quiz-result ok';
       res.textContent = '🎉 정답입니다! 2027년 1월 25일(월) 마감, 놓치지 마시고 아래 출석 도장도 꾹 눌러 주세요!';
@@ -1454,6 +1481,7 @@ https://bs-newsletter.vercel.app/test-18.html</div>
     box.querySelectorAll('.quiz-btn').forEach(function(b) { b.classList.remove('right', 'wrong'); });
     var res = document.getElementById('quizResultTop');
     if (isRight) {
+      markQuiz('top');
       btn.classList.add('right');
       res.className = 'quiz-result ok';
       res.textContent = '🎉 정답! 2년 새 41.3% 급감! 기존 덤프 타이어 점검이 핵심입니다.';
@@ -1480,6 +1508,7 @@ https://bs-newsletter.vercel.app/test-18.html</div>
       localStorage.setItem('bs18_att_dealer', d);
       localStorage.setItem(step === 1 ? 'bs18_stamp_top' : 'bs18_stamp_bot', '1');
     } catch (e) {}
+    sendAttendance(step, d);
     updateAttUI();
     var s1 = false, s2 = false;
     try { s1 = localStorage.getItem('bs18_stamp_top') === '1'; s2 = localStorage.getItem('bs18_stamp_bot') === '1'; } catch (e) {}
