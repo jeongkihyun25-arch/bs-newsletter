@@ -1296,7 +1296,7 @@ https://bs-newsletter.vercel.app/test-18.html</div>
   function sendAttendance(step, dealer) {
     try {
       var params = 'action=attend'
-        + '&issue=18'
+        + '&issue=test18'
         + '&dealer=' + encodeURIComponent(dealer || '')
         + '&step=' + encodeURIComponent(step)
         + '&quizTop=' + (quizTopOk ? 1 : 0)
@@ -1342,7 +1342,7 @@ https://bs-newsletter.vercel.app/test-18.html</div>
   }
   function loadClapTotal() {
     try {
-      fetch(API_URL + '?action=claps&issue=18', { method: 'GET' })
+      fetch(API_URL + '?action=claps&issue=test18', { method: 'GET' })
         .then(function(res) { return res.json(); })
         .then(function(raw) {
           if (raw && raw.claps != null) {
@@ -1538,7 +1538,7 @@ https://bs-newsletter.vercel.app/test-18.html</div>
     var toBarBtn = document.getElementById('toClapBar');
     if (toBarBtn) toBarBtn.style.display = 'inline-flex';
     try {
-      fetch(API_URL + '?action=clap&issue=18&dealer=' + encodeURIComponent(clapDealer) + '&ts=' + encodeURIComponent(new Date().toISOString()), { method: 'GET', mode: 'no-cors' }).catch(function(){});
+      fetch(API_URL + '?action=clap&issue=test18&dealer=' + encodeURIComponent(clapDealer) + '&ts=' + encodeURIComponent(new Date().toISOString()), { method: 'GET', mode: 'no-cors' }).catch(function(){});
     } catch (err2) {}
     var emojis = ['👏', '🔥', '💪', '🏆', '🎉'];
     var pop = document.createElement('span');
