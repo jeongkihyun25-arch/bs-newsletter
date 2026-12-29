@@ -1774,6 +1774,24 @@ https://bs-newsletter.vercel.app/test-18.html</div>
       sections.forEach(function(s) { spy.observe(s); });
     }
   })();
+
+  // Load recent attended dealers into the slim sticky ticker (non-cluttered)
+  (function loadRecentAttTicker() {
+    try {
+      var base = API_URL.split('?')[0];
+      fetch(base + '?action=attendance').then(function(r){ return r.json(); }).then(function(d){
+        if (!d || !Array.isArray(d.attendance) || d.attendance.length === 0) return;
+        var names = d.attendance.slice(0, 8).map(function(row){ return row.dealer; }).filter(Boolean);
+        if (!names.length) return;
+        var trk = document.getElementById('stickyCheerTrack');
+        if (!trk) return;
+        var cur = trk.textContent || '';
+        if (cur.indexOf('최근 출석:') !== -1) return;
+        trk.textContent = cur + '   ·   ✅ 최근 출석: ' + names.join(', ') + ' (' + d.attendance.length + '곳 참여 중!)';
+      }).catch(function(){});
+    } catch(e) {}
+  })();
+
 </script>
 </body>
 </html>
