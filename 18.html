@@ -829,22 +829,20 @@
     background: linear-gradient(90deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
     border-bottom: 1.5px solid #fde047;
     color: #fef08a;
-    font-size: 11.8px;
-    font-weight: 800;
-    height: 28px;
-    line-height: 28px;
-    overflow: hidden;
+    font-size: 12.2px;
+    font-weight: 900;
+    min-height: 30px;
+    padding: 5px 10px;
+    text-align: center;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     box-shadow: 0 3px 10px rgba(0,0,0,0.16);
   }
   .sticky-cheer-track {
-    display: inline-block;
-    padding-left: 100%;
-    animation: cheerScroll 16s linear infinite;
-  }
-  @keyframes cheerScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
+    display: block;
+    transition: opacity 0.4s ease;
+    opacity: 1;
   }
 
 </style>
@@ -913,7 +911,7 @@
   </div>
 
     <div class="sticky-cheer-ticker" id="stickyCheerTicker" aria-live="polite">
-    <div class="sticky-cheer-track" id="stickyCheerTrack">👏 끝까지 보시고 맨 아래에서 응원 박수 부탁드려요! 큰 힘이 됩니다 😊 &nbsp;&nbsp;·&nbsp;&nbsp; ✨ 눌러 주신 응원은 모든 참여 대리점 분께 함께 보여집니다!</div>
+    <div class="sticky-cheer-track" id="stickyCheerTrack">👏 끝까지 보시고 맨 아래 응원 박수 부탁드려요!</div>
   </div>
   <main class="content">
     <div style="margin-bottom:14px;background:#0f172a;border:1.5px solid #fde047;border-radius:11px;padding:9px 12px;font-size:12.5px;font-weight:800;color:#fff;text-align:center;">
@@ -1789,6 +1787,28 @@ https://bs-newsletter.vercel.app/18.html</div>
         trk.textContent = cur + '   ·   ✅ 최근 출석: ' + names.join(', ') + ' (' + d.attendance.length + '곳 참여 중!)   ·   🔥 우리 매장만 빠질 수 없죠? 지금 바로 출석체크(2/2) 참여하세요!';
       }).catch(function(){});
     } catch(e) {}
+  })();
+
+
+  (function startCalmCheerRotator() {
+    var idx = 0;
+    setInterval(function() {
+      var trk = document.getElementById('stickyCheerTrack');
+      if (!trk) return;
+      var raw = trk.dataset.msgs || '';
+      var list = raw ? raw.split('|||').filter(Boolean) : [
+        '👏 끝까지 보시고 맨 아래 응원 박수 부탁드려요!',
+        '🔥 우리 매장만 빠질 수 없죠? 지금 바로 출석체크(2/2)!',
+        '✨ 눌러 주신 응원은 모든 대리점 분께 함께 보여집니다!'
+      ];
+      if (list.length <= 1) return;
+      idx = (idx + 1) % list.length;
+      trk.style.opacity = '0';
+      setTimeout(function() {
+        trk.textContent = list[idx];
+        trk.style.opacity = '1';
+      }, 380);
+    }, 3600);
   })();
 
 </script>
