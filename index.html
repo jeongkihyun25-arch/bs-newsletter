@@ -111,7 +111,7 @@
 
                 // 💡 [핵심 버그 픽스] html 파일만 골라내고, '파일의 이름(.name)'을 전달해서 완벽하게 내림차순 정렬
                 const newsletters = files
-                    .filter(file => file.name.endsWith('.html') && file.name !== 'index.html')
+                    .filter(file => file.name.endsWith('.html') && file.name !== 'index.html' && !file.name.startsWith('test-'))
                     .sort((a, b) => getIssueNumber(b.name) - getIssueNumber(a.name));
 
                 if (newsletters.length === 0) {
