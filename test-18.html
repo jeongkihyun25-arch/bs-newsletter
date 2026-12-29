@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<!-- [테스트 배포용] 뉴스레터 18호 숨은 테스트 주소 (아카이브 index.html 미노출 / noindex). 정식 발행 시 파일명을 18.html로 바꾸고 공유 URL과 robots 메타를 조정하세요. -->
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<title>브리지스톤 뉴스레터 18호 · 2027 신년호</title>
+<meta property="og:title" content="[출석체크 이벤트] 브리지스톤 뉴스레터 18호 · 2027 신년호">
+<meta property="og:description" content="위·아래 출석체크(2/2) 참여하고 분기 감사 선물 받으세요! 1/25 부가세 마감 · 대형 덤프 -41% · 최신 뉴스 4건 · 1초 퀴즈">
+<meta property="og:image" content="https://bs-newsletter.vercel.app/images/og-18-attendance.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bs-newsletter.vercel.app/test-18.html">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    --red: #D71921;
+    --red-bright: #ff2d37;
+    --red-deep: #960b11;
+    --gold: #d4af37;
+    --gold-soft: #f7e9b5;
+    --ink: #080c14;
+    --ink-2: #111827;
+    --body: #111827;
+    --muted: #334155;
+    --line: #e2e8f0;
+    --paper: #f6f7f9;
+    --bg: #070a10;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+  .zoom-ctrl-inline {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: #0f172a;
+    border: 1.5px solid var(--gold);
+    border-radius: 999px;
+    padding: 2px 5px;
+    flex-shrink: 0;
+  }
+  .zoom-btn {
+    border: none; background: transparent; color: #fff;
+    font-size: 13px; font-weight: 900; padding: 6px 9px; border-radius: 999px; min-height: 32px;
+  }
+  .zoom-btn:active { background: var(--red); }
+  .zoom-val { font-size: 11px; font-weight: 900; color: var(--gold-soft); min-width: 36px; text-align: center; }
+  .lb-tools {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    display: inline-flex; gap: 8px; z-index: 10002;
+    background: rgba(8,12,20,0.9); border: 1.5px solid var(--gold);
+    border-radius: 999px; padding: 6px 10px;
+  }
+  .lb-btn {
+    border: none; background: rgba(255,255,255,0.14); color: #fff;
+    font-size: 14px; font-weight: 900; padding: 7px 14px; border-radius: 999px; min-height: 36px;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+
+  #scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--red) 0%, var(--red-bright) 55%, var(--gold) 100%);
+    box-shadow: 0 0 14px rgba(255, 45, 55, 0.85);
+    z-index: 9999;
+    transition: width 60ms linear;
+  }
+
+  .shell {
+    max-width: 580px;
+    margin: 0 auto;
+    background: #fff;
+    min-height: 100vh;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+    overflow-x: clip;
+    position: relative;
+  }
+
+  /* ── Shared Motion Keyframes ── */
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.7); }
+  }
+  @keyframes bounceY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes softGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(215, 25, 33, 0.45); }
+    50% { box-shadow: 0 0 0 7px rgba(215, 25, 33, 0); }
+  }
+  @keyframes shimmer {
+    0% { transform: translateX(-120%) skewX(-22deg); }
+    100% { transform: translateX(260%) skewX(-22deg); }
+  }
+  @keyframes kenBurns {
+    0% { transform: scale(1.04) translateY(0px); }
+    100% { transform: scale(1.14) translateY(-12px); }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .shimmer-btn {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 38%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
+    animation: shimmer 3.2s infinite;
+    pointer-events: none;
+  }
+
+  /* ── Topbar ── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: rgba(8, 12, 20, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 2px solid var(--red);
+    padding: 11px 16px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+  .topbar img { height: 15px; width: auto; justify-self: start; }
+  .topbar .issue-pill { justify-self: end; }
+  .issue-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10.5px; font-weight: 900; letter-spacing: 0.12em;
+    color: #fff;
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    padding: 5px 11px; border-radius: 999px;
+    animation: softGlow 2.4s infinite;
+  }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pulseDot 1.5s infinite; }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    padding: 56px 24px 46px;
+    background: var(--ink);
+  }
+  .hero-bg-layer {
+    position: absolute;
+    inset: -14%;
+    background:
+      linear-gradient(180deg, rgba(8, 12, 20, 0.34) 0%, rgba(8, 12, 20, 0.78) 52%, rgba(8, 12, 20, 0.98) 100%),
+      url('poster.png');
+    background-size: cover;
+    background-position: center;
+    animation: kenBurns 16s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .hero-sheen {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 84% 16%, rgba(215, 25, 33, 0.44) 0%, transparent 48%),
+                radial-gradient(circle at 12% 88%, rgba(212, 175, 55, 0.25) 0%, transparent 46%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 2; }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    backdrop-filter: blur(8px);
+    padding: 6px 13px; border-radius: 999px;
+    margin-bottom: 18px;
+    animation: fadeSlideDown 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-kicker-bar { width: 16px; height: 2px; background: var(--red-bright); border-radius: 2px; }
+  .hero-kicker-text { font-size: 10.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--gold-soft); text-transform: uppercase; }
+  .hero h1 {
+    font-size: 35px; font-weight: 900; line-height: 1.18; letter-spacing: -0.03em;
+    margin-bottom: 15px; word-break: keep-all;
+    animation: fadeSlideUp 0.8s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, #fff 0%, #ffb3b6 48%, var(--gold-soft) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-desc {
+    font-size: 13.8px; line-height: 1.7; color: #e2e8f0;
+    border-left: 3px solid var(--red); padding-left: 14px;
+    max-width: 460px; word-break: keep-all; margin-bottom: 24px;
+    animation: fadeSlideUp 0.8s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
+    animation: fadeSlideUp 0.8s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-stat {
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px; padding: 12px 8px; text-align: center;
+    backdrop-filter: blur(8px);
+  }
+  .hero-stat-num { font-size: 20px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+  .hero-stat-num.red { color: #ff5b62; }
+  .hero-stat-num.gold { color: var(--gold-soft); }
+  .hero-stat-label { font-size: 10.5px; color: #cbd5e1; margin-top: 2px; font-weight: 600; }
+
+  /* ── Ticker ── */
+  .ticker {
+    background: var(--red); color: #fff;
+    overflow: hidden; white-space: nowrap;
+    padding: 9px 0; border-bottom: 1px solid var(--red-deep);
+  }
+  .ticker-track {
+    display: inline-flex; align-items: center; gap: 26px;
+    font-size: 11.8px; font-weight: 900; letter-spacing: 0.06em;
+    animation: marquee 22s linear infinite;
+  }
+  .ticker-track span::after { content: '◆'; margin-left: 26px; color: var(--gold-soft); font-size: 9px; vertical-align: middle; }
+
+  /* ── Sticky Chip Nav ── */
+  .chip-bar {
+    position: sticky; top: 48px; z-index: 190;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px; display: flex; gap: 7px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .chip-bar::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0; font-size: 12px; font-weight: 800;
+    padding: 7px 14px; border-radius: 999px;
+    border: 1.5px solid #cbd5e1; color: #334155; background: #fff;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    min-height: 36px; display: inline-flex; align-items: center;
+  }
+  .chip.active {
+    background: var(--red); color: #fff; border-color: var(--red);
+    box-shadow: 0 5px 15px rgba(215, 25, 33, 0.38);
+    transform: translateY(-1px);
+  }
+
+  /* ── Layout & Reveals ── */
+  .content { padding: 28px 18px 34px; }
+  .sec-head { margin-bottom: 16px; }
+  .sec-eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11px; font-weight: 900; color: var(--red);
+    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 7px;
+  }
+  .sec-eyebrow::before { content: ''; width: 14px; height: 2.5px; background: var(--red); border-radius: 2px; }
+  .sec-title { font-size: 24px; font-weight: 900; line-height: 1.25; letter-spacing: -0.025em; color: var(--ink); word-break: keep-all; }
+  .sec-sub { font-size: 12.6px; color: var(--muted); margin-top: 6px; word-break: keep-all; }
+  .lead { font-size: 14.5px; line-height: 1.76; color: var(--body); font-weight: 500; margin-bottom: 16px; word-break: keep-all; }
+
+  .tap-banner {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #fff3f3; border: 1.5px solid #fca5a5; color: var(--red-deep);
+    font-size: 12.2px; font-weight: 900;
+    padding: 8px 13px; border-radius: 10px;
+    margin-bottom: 14px;
+    animation: bounceY 2s ease-in-out infinite;
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(32px) scale(0.982);
+    transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+  .reveal-left {
+    opacity: 0; transform: translateX(-30px);
+    transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-left.is-visible { opacity: 1; transform: translateX(0); }
+  .delay-1 { transition-delay: 80ms; }
+  .delay-2 { transition-delay: 160ms; }
+  .delay-3 { transition-delay: 240ms; }
+
+  .line-draw {
+    height: 2.5px;
+    background: linear-gradient(90deg, var(--red) 0%, var(--gold) 38%, transparent 100%);
+    margin: 36px 0;
+    transform: scaleX(0); transform-origin: left center;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .line-draw.is-visible { transform: scaleX(1); }
+
+  /* ── Photo Showcase ── */
+  .photo-card {
+    position: relative; overflow: hidden; border-radius: 16px;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+    border: 1.5px solid var(--line);
+  }
+  .photo-card img { width: 100%; transform: scale(1.06); transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  .photo-card.is-visible img { transform: scale(1); }
+  .photo-overlay-tag {
+    position: absolute; bottom: 12px; left: 12px;
+    background: rgba(8, 12, 20, 0.85); color: #fff;
+    font-size: 11px; font-weight: 800; padding: 6px 12px;
+    border-radius: 999px; border: 1px solid rgba(255,255,255,0.22);
+  }
+
+  /* ── Interactive 1월 자가진단 체크리스트 ── */
+  .diag-box {
+    background: linear-gradient(145deg, #0b1220 0%, #162033 100%);
+    border: 1.5px solid #2c3e5e;
+    border-radius: 16px;
+    padding: 20px 18px;
+    color: #fff;
+    box-shadow: 0 16px 36px rgba(9, 13, 22, 0.24);
+  }
+  .diag-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
+  .diag-title { font-size: 16.5px; font-weight: 900; }
+  .diag-pct { font-size: 18px; font-weight: 900; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+  .diag-bar-bg { height: 9px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; margin-bottom: 14px; }
+  .diag-bar-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--red) 0%, #ff5b62 60%, var(--gold) 100%);
+    border-radius: 999px;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .diag-list { display: grid; gap: 8px; }
+  .diag-item {
+    display: flex; align-items: center; gap: 11px;
+    padding: 12px 13px; border-radius: 11px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    font-size: 13px; font-weight: 700; color: #e2e8f0;
+    text-align: left; width: 100%; min-height: 46px;
+    transition: all 0.22s ease;
+  }
+  .diag-item.checked {
+    background: rgba(215, 25, 33, 0.22);
+    border-color: #ff5b62;
+    color: #fff;
+  }
+  .diag-check {
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px;
+    border: 2px solid #94a3b8;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; color: transparent;
+    transition: all 0.2s ease;
+  }
+  .diag-item.checked .diag-check { background: var(--red); border-color: var(--red); color: #fff; transform: scale(1.08); }
+  .diag-done {
+    display: none; margin-top: 12px; text-align: center;
+    background: rgba(212, 175, 55, 0.18); border: 1px solid var(--gold);
+    color: var(--gold-soft); border-radius: 10px;
+    padding: 10px; font-size: 12.8px; font-weight: 900;
+  }
+  .diag-done.show { display: block; animation: fadeSlideUp 0.4s ease; }
+
+  /* ── Playbook Cards ── */
+  .playbook-grid { display: grid; gap: 12px; }
+  .pb-card {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--ink) 0%, #172033 100%);
+    color: #fff; border-radius: 14px;
+    padding: 18px 18px 18px 20px;
+    border: 1px solid #263248;
+    box-shadow: 0 10px 26px rgba(9, 13, 22, 0.18);
+  }
+  .pb-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: linear-gradient(180deg, var(--red-bright), var(--gold));
+  }
+  .pb-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .pb-num { font-size: 11px; font-weight: 900; color: var(--gold-soft); letter-spacing: 0.14em; }
+  .pb-badge {
+    font-size: 10.5px; font-weight: 800;
+    background: rgba(215, 25, 33, 0.28); color: #ff9ca0;
+    border: 1px solid rgba(255, 91, 98, 0.45);
+    padding: 3px 9px; border-radius: 999px;
+  }
+  .pb-card h3 { font-size: 16px; font-weight: 900; margin-bottom: 6px; word-break: keep-all; }
+  .pb-card p { font-size: 13.5px; line-height: 1.68; color: #f1f5f9; word-break: keep-all; }
+
+  /* ── Tax KPI & Table ── */
+  .kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .kpi-box { border-radius: 12px; padding: 14px 13px; background: var(--paper); border: 1.5px solid var(--line); }
+  .kpi-box.urgent { background: linear-gradient(135deg, #fff5f5 0%, #ffe2e4 100%); border-color: #f87171; animation: softGlow 2.8s infinite; }
+  .kpi-label { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .kpi-val { font-size: 19px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .kpi-box.urgent .kpi-val { color: var(--red); }
+  .kpi-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+  .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  thead tr { background: var(--ink); color: #fff; }
+  th { text-align: left; padding: 11px 10px; font-weight: 800; white-space: nowrap; }
+  td { padding: 11px 10px; border-bottom: 1px solid var(--line); color: var(--body); }
+  td.type-col { font-weight: 900; color: var(--ink); white-space: nowrap; }
+  tbody tr:nth-child(even) { background: var(--paper); }
+
+  .check-box { background: var(--paper); border-radius: 12px; border-left: 4px solid var(--red); padding: 16px; }
+  .check-box-title { font-size: 13.5px; font-weight: 900; color: var(--ink); margin-bottom: 10px; }
+  .check-item { display: flex; gap: 9px; font-size: 12.7px; line-height: 1.6; color: var(--body); word-break: keep-all; }
+  .check-item + .check-item { margin-top: 8px; }
+  .check-icon {
+    flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--red); color: #fff; font-size: 11px; font-weight: 900;
+    display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .fine-note { font-size: 12px; color: #475569; margin-top: 10px; line-height: 1.55; font-weight: 600; }
+
+  /* ── News Cards ── */
+  .news-grid { display: grid; gap: 14px; }
+  .news-card {
+    border: 1.5px solid var(--line); border-radius: 15px;
+    padding: 18px; background: #fff;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    transition: transform 0.22s ease, border-color 0.22s ease;
+  }
+  .news-card:active { transform: scale(0.985); border-color: var(--red); }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+  .card-tag { font-size: 10.5px; font-weight: 900; color: #fff; background: var(--ink); padding: 3px 9px; border-radius: 999px; }
+  .card-tag.red { background: var(--red); }
+  .card-date { font-size: 11.5px; color: #475569; font-weight: 700; }
+  .news-card h3 { font-size: 16px; font-weight: 900; line-height: 1.38; color: var(--ink); margin-bottom: 8px; word-break: keep-all; }
+  .news-card .card-body { font-size: 13.8px; line-height: 1.68; color: #1e293b; font-weight: 500; margin-bottom: 12px; word-break: keep-all; }
+  .sales-pt { background: #fff6f6; border: 1px solid #fecdd3; border-radius: 10px; padding: 11px 12px; margin-bottom: 13px; }
+  .sales-pt-label { font-size: 11px; font-weight: 900; color: var(--red); margin-bottom: 3px; }
+  .sales-pt p { font-size: 13px; line-height: 1.6; color: #0f172a; font-weight: 600; word-break: keep-all; }
+  .card-cta-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--ink); color: #fff;
+    font-size: 12.5px; font-weight: 800;
+    padding: 10px 14px; border-radius: 10px; min-height: 42px;
+    width: 100%;
+  }
+
+  /* ── Accordion Scripts (unmistakably tappable!) ── */
+  .acc-list { display: grid; gap: 11px; }
+  .acc-item {
+    border: 2px solid #cbd5e1; border-radius: 15px; overflow: hidden; background: #fff;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .acc-item.open { border-color: var(--red); box-shadow: 0 10px 24px rgba(215, 25, 33, 0.14); }
+  .acc-btn {
+    width: 100%; text-align: left; background: #fff; border: none;
+    padding: 16px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 68px;
+  }
+  .acc-item.open .acc-btn { background: var(--ink); color: #fff; }
+  .acc-q-tag { display: inline-block; font-size: 10px; font-weight: 900; color: var(--red); letter-spacing: 0.08em; margin-bottom: 4px; }
+  .acc-item.open .acc-q-tag { color: var(--gold-soft); }
+  .acc-q-text { font-size: 14.5px; font-weight: 900; line-height: 1.38; word-break: keep-all; }
+  .acc-toggle-pill {
+    flex-shrink: 0;
+    background: #fee2e2; color: var(--red-deep);
+    font-size: 11px; font-weight: 900;
+    padding: 7px 10px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .acc-item.open .acc-toggle-pill { background: var(--red); color: #fff; }
+  .acc-panel { max-height: 0; overflow: hidden; transition: max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+  .acc-inner {
+    padding: 16px; background: #0f172a; color: #e2e8f0;
+    font-size: 13.4px; line-height: 1.72; word-break: keep-all; border-top: 1px solid #334155;
+  }
+  .acc-inner b { color: #fff; }
+  .acc-tip { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #334155; font-size: 12px; color: var(--gold-soft); font-weight: 700; }
+
+  /* ── Quarterly Event Banner ── */
+  .event-card {
+    border-radius: 16px;
+    background: linear-gradient(135deg, #1a1204 0%, #0b0f19 52%, #2b090e 100%);
+    border: 2px solid var(--gold);
+    padding: 22px 18px;
+    color: #fff;
+    box-shadow: 0 18px 40px rgba(212, 175, 55, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .event-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(90deg, var(--gold) 0%, #f5e6b3 100%);
+    color: #1c1403; font-size: 11px; font-weight: 900;
+    padding: 5px 11px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .event-card h3 { font-size: 19px; font-weight: 900; line-height: 1.35; margin-bottom: 8px; word-break: keep-all; }
+  .event-card h3 em { font-style: normal; color: var(--gold-soft); }
+  .event-steps { display: grid; gap: 8px; margin: 14px 0 12px; }
+  .event-step {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(247,233,181,0.28);
+    border-radius: 11px; padding: 10px 12px;
+    font-size: 12.8px; font-weight: 700; color: #f8fafc;
+  }
+  .event-step-num {
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--gold); color: #1c1403;
+    font-size: 12px; font-weight: 900;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .event-note { font-size: 11.5px; color: #cbd5e1; line-height: 1.55; margin-bottom: 14px; }
+  .att-form {
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(247,233,181,0.45);
+    border-radius: 13px;
+    padding: 14px;
+    display: grid;
+    gap: 9px;
+  }
+  .att-form-title { font-size: 12.8px; font-weight: 900; color: var(--gold-soft); }
+  .att-search-wrap { position: relative; }
+  .att-dropdown {
+    position: absolute; left: 0; right: 0; top: calc(100% + 4px);
+    max-height: 210px; overflow-y: auto; z-index: 50;
+    background: #0b1220; border: 1.5px solid var(--gold);
+    border-radius: 11px; box-shadow: 0 14px 32px rgba(0,0,0,0.55);
+    display: none;
+  }
+  .att-dropdown.show { display: block; }
+  .att-opt {
+    width: 100%; text-align: left; background: transparent; border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: #f8fafc; padding: 11px 13px; font-size: 13.5px; font-weight: 700;
+    min-height: 44px;
+  }
+  .att-opt:active, .att-opt:hover { background: rgba(215, 25, 33, 0.35); color: #fff; }
+  .att-empty { padding: 12px 13px; font-size: 12.5px; color: #94a3b8; }
+  .att-selected-pill {
+    display: none; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(212,175,55,0.18); border: 1px solid var(--gold);
+    color: var(--gold-soft); border-radius: 10px; padding: 9px 12px;
+    font-size: 13px; font-weight: 800;
+  }
+  .att-selected-pill.show { display: flex; }
+  .att-clear { background: none; border: none; color: #fff; font-size: 12px; font-weight: 900; padding: 2px 6px; }
+  .att-input {
+    width: 100%; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.28);
+    background: rgba(8,12,20,0.85); color: #fff;
+    padding: 11px 12px; font-size: 13.5px; font-weight: 700; min-height: 44px;
+  }
+  .att-input::placeholder { color: #94a3b8; font-weight: 500; }
+  .att-submit {
+    width: 100%; border: none; border-radius: 11px;
+    background: linear-gradient(90deg, var(--gold) 0%, #f7e9b5 100%);
+    color: #1c1403; font-size: 14px; font-weight: 900;
+    padding: 13px; min-height: 48px;
+  }
+  .att-done {
+    display: none; text-align: center;
+    background: rgba(215, 25, 33, 0.25);
+    border: 1.5px solid #ff5b62;
+    color: #fff; border-radius: 10px;
+    padding: 11px; font-size: 13px; font-weight: 800; line-height: 1.5;
+  }
+  .att-done.show { display: block; animation: fadeSlideUp 0.35s ease; }
+
+  /* ── Fun 1-Second Quiz ── */
+  .quiz-box {
+    background: linear-gradient(145deg, #fff8e7 0%, #fff 100%);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 18px 16px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .quiz-badge {
+    display: inline-block;
+    background: var(--red); color: #fff;
+    font-size: 11px; font-weight: 900;
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 9px;
+  }
+  .quiz-q { font-size: 15.5px; font-weight: 900; color: var(--ink); line-height: 1.4; margin-bottom: 12px; word-break: keep-all; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .quiz-btn {
+    background: #fff; border: 2px solid #cbd5e1; color: var(--ink);
+    border-radius: 11px; padding: 12px 6px; font-size: 13px; font-weight: 900; min-height: 46px;
+    transition: all 0.2s ease;
+  }
+  .quiz-btn.right { background: #15803d; border-color: #15803d; color: #fff; transform: scale(1.04); }
+  .quiz-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+  .quiz-result {
+    display: none; margin-top: 11px; padding: 10px 12px;
+    border-radius: 10px; font-size: 12.8px; font-weight: 800; line-height: 1.5;
+  }
+  .quiz-result.ok { display: block; background: #dcfce7; color: #166534; animation: fadeSlideUp 0.3s ease; }
+  .quiz-result.no { display: block; background: #fef2f2; color: #991b1b; animation: fadeSlideUp 0.3s ease; }
+  .confetti-dot {
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translateY(180px) rotate(540deg) scale(0.4); }
+  }
+
+  /* ── 1) 3D Flip Fortune Card ── */
+  .flip-scene { perspective: 900px; cursor: pointer; }
+  .flip-card {
+    position: relative; width: 100%; min-height: 112px;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .flip-card.flipped { transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 15px; padding: 18px 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .flip-front {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #7f1d1d 100%);
+    border: 2px solid var(--gold); color: #fff;
+    box-shadow: 0 12px 26px rgba(9,13,22,0.22);
+  }
+  .flip-front b { font-size: 15.5px; color: var(--gold-soft); margin-bottom: 4px; }
+  .flip-front span { font-size: 12px; color: #e2e8f0; }
+  .flip-back {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 2px solid #b45309; color: #1c1403;
+    transform: rotateY(180deg);
+    box-shadow: 0 12px 26px rgba(212,175,55,0.3);
+  }
+  .flip-back b { font-size: 15px; font-weight: 900; line-height: 1.42; word-break: keep-all; }
+  .flip-back span { font-size: 11px; color: #78350f; margin-top: 6px; font-weight: 800; }
+
+  /* ── 2) Interactive Tire Tread Safety Gauge ── */
+  .gauge-card {
+    margin-top: 16px;
+    background: #fff; border: 2px solid var(--ink);
+    border-radius: 16px; padding: 18px 16px;
+    box-shadow: 0 10px 24px rgba(15,23,42,0.08);
+  }
+  .gauge-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .gauge-title { font-size: 14.5px; font-weight: 900; color: var(--ink); word-break: keep-all; line-height: 1.35; }
+  .gauge-mm { font-size: 21px; font-weight: 900; color: var(--red); font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
+  .gauge-sub { font-size: 11.8px; color: var(--muted); margin-bottom: 12px; }
+  .gauge-slider {
+    width: 100%; height: 10px; border-radius: 999px;
+    -webkit-appearance: none; appearance: none;
+    background: linear-gradient(90deg, #dc2626 0%, #f59e0b 40%, #16a34a 100%);
+    outline: none; margin-bottom: 12px;
+  }
+  .gauge-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--ink); box-shadow: 0 3px 10px rgba(0,0,0,0.3); cursor: pointer;
+  }
+  .gauge-status {
+    border-radius: 11px; padding: 11px 12px;
+    font-size: 12.8px; font-weight: 800; line-height: 1.5; text-align: center;
+    word-break: keep-all;
+    transition: all 0.25s ease;
+  }
+  .gauge-status.safe { background: #dcfce7; color: #166534; }
+  .gauge-status.warn { background: #fef3c7; color: #92400e; }
+  .gauge-status.danger { background: #fee2e2; color: #991b1b; }
+
+  /* ── 3) Floating Cheer Clap Button ── */
+  .clap-wrap { margin-top: 20px; text-align: center; }
+  .clap-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(90deg, var(--red) 0%, #ff444d 100%);
+    color: #fff; border: none; border-radius: 999px;
+    padding: 13px 24px; font-size: 14px; font-weight: 900; min-height: 50px;
+    box-shadow: 0 10px 24px rgba(215,25,33,0.38);
+    transition: transform 0.14s ease;
+  }
+  .clap-btn:active { transform: scale(0.92); }
+  .clap-pop {
+    position: fixed; font-size: 26px; pointer-events: none; z-index: 99999;
+    animation: popFloat 1s ease-out forwards;
+  }
+  @keyframes popFloat {
+    0% { opacity: 1; transform: translateY(0) scale(0.8); }
+    100% { opacity: 0; transform: translateY(-130px) scale(1.35); }
+  }
+
+  /* ── Tattoo Card ── */
+  .tatto-card {
+    border-radius: 16px;
+    background: linear-gradient(145deg, #240810 0%, #0a0e18 62%, #241605 100%);
+    color: #fff; padding: 24px 20px;
+    border: 1.5px solid rgba(212, 175, 55, 0.48);
+    box-shadow: 0 20px 42px rgba(9, 13, 22, 0.28);
+  }
+  .tatto-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10.5px; font-weight: 900; color: var(--gold-soft);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .tatto-card h3 { font-size: 19px; font-weight: 900; line-height: 1.36; margin-bottom: 10px; word-break: keep-all; }
+  .tatto-list { list-style: none; display: grid; gap: 8px; margin-bottom: 18px; }
+  .tatto-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 12.9px; line-height: 1.55; color: #e2e8f0; }
+  .tatto-list li::before { content: '▸'; color: #ff5b62; font-weight: 900; }
+  .yt-btn {
+    width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(90deg, var(--red) 0%, #ff333c 100%);
+    color: #fff; font-size: 14px; font-weight: 900;
+    padding: 15px 16px; border-radius: 12px; min-height: 52px;
+    box-shadow: 0 10px 26px rgba(215, 25, 33, 0.48);
+  }
+  .yt-btn svg { width: 19px; height: 19px; }
+
+  /* ── Price Table Zoom ── */
+  .price-wrap {
+    position: relative; border-radius: 14px; overflow: hidden;
+    border: 2px solid var(--red);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    cursor: zoom-in;
+  }
+  .price-hint {
+    position: absolute; bottom: 12px; right: 12px;
+    background: var(--red); color: #fff;
+    font-size: 12px; font-weight: 900;
+    padding: 7px 14px; border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(215, 25, 33, 0.45);
+    animation: bounceY 1.8s ease-in-out infinite;
+  }
+
+  /* ── Copyable Kakao Card (Exact B-Type!) ── */
+  .copy-card {
+    background: linear-gradient(180deg, #fffdf0 0%, #fff 100%);
+    border: 2.5px solid #f5d000;
+    border-radius: 16px; padding: 20px 16px;
+    box-shadow: 0 14px 30px rgba(245, 208, 0, 0.18);
+  }
+  .copy-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
+  .copy-title { font-size: 15px; font-weight: 900; color: var(--ink); }
+  .copy-pill { font-size: 10.5px; font-weight: 900; background: #fee500; color: #3c1e1e; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .copy-text-box {
+    background: #fff; border: 1.5px solid #e5e7eb; border-radius: 12px;
+    padding: 14px; font-size: 12.6px; line-height: 1.66; color: #1e293b;
+    white-space: pre-line; margin-bottom: 14px; user-select: all; word-break: break-word;
+  }
+  .copy-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-kakao { background: #fee500; color: #3c1e1e; border: none; border-radius: 12px; padding: 14px 10px; font-size: 13.5px; font-weight: 900; min-height: 48px; }
+  .btn-dark { background: var(--ink); color: #fff; border: none; border-radius: 12px; padding: 14px 10px; font-size: 13.5px; font-weight: 900; min-height: 48px; }
+
+  .feedback-btn {
+    width: 100%; display: inline-flex; align-items: center; justify-content: center;
+    border: 2px solid var(--ink); background: #fff; color: var(--ink);
+    border-radius: 12px; font-size: 13.5px; font-weight: 900;
+    padding: 14px; min-height: 48px; margin-top: 20px;
+  }
+
+  .closing { border-top: 2px solid var(--ink); margin-top: 34px; padding-top: 24px; text-align: center; }
+  .closing-eyebrow { font-size: 10.5px; font-weight: 900; letter-spacing: 0.2em; color: var(--red); text-transform: uppercase; margin-bottom: 10px; }
+  .closing p { font-size: 13px; line-height: 1.74; color: var(--body); max-width: 430px; margin: 0 auto 12px; word-break: keep-all; }
+  .closing-sign { font-size: 13px; font-weight: 900; color: var(--ink); }
+  footer { background: var(--ink); padding: 26px 18px; text-align: center; color: #94a3b8; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
+  footer p + p { margin-top: 6px; color: #64748b; letter-spacing: 0.03em; text-transform: none; font-size: 11px; }
+
+  /* ── Floating Top & Bottom Bar ── */
+  #toTop {
+    position: fixed;
+    right: 16px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--red); color: #fff; border: 2px solid #fff;
+    font-size: 16px; font-weight: 900;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.32);
+    opacity: 0; pointer-events: none; transform: translateY(14px);
+    transition: all 0.28s ease; z-index: 185;
+  }
+  #toTop.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+  .bottom-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 180;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(to top, rgba(8,12,20,0.96), rgba(8,12,20,0));
+    display: flex; justify-content: center;
+  }
+  .bottom-inner { width: 100%; max-width: 552px; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .archive-btn {
+    background: var(--ink); color: #fff; border: 1px solid #334155;
+    border-radius: 12px; text-align: center; font-size: 13px; font-weight: 800;
+    padding: 13px; min-height: 46px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .quick-copy-btn {
+    background: #fee500; color: #3c1e1e; border: none; border-radius: 12px;
+    font-size: 13px; font-weight: 900; padding: 0 18px; min-height: 46px;
+  }
+
+  #toast {
+    position: fixed; top: 66px; left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    background: var(--ink); color: #fff; border: 1.5px solid var(--gold);
+    padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    opacity: 0; pointer-events: none; transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 9999; white-space: nowrap; box-shadow: 0 12px 28px rgba(0,0,0,0.38);
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  #lightbox { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.93); display: none; align-items: center; justify-content: center; padding: 16px; overflow: auto; touch-action: pinch-zoom pan-x pan-y; }
+  #lightbox.show { display: flex; }
+  #lightbox img { max-width: 100%; max-height: 88vh; border-radius: 8px; touch-action: pinch-zoom pan-x pan-y; }
+  #lightbox-close { position: fixed; top: 18px; right: 18px; background: var(--red); color: #fff; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; font-weight: 900; }
+</style>
+</head>
+<body>
+<div id="scroll-progress" aria-hidden="true"></div>
+<div id="toast" role="status">복사되었습니다!</div>
+
+<div class="shell">
+  <nav class="topbar">
+    <img src="logo.png" alt="Bridgestone">
+    <div class="zoom-ctrl-inline" style="background:rgba(255,255,255,0.12);border-color:#fde047;justify-self:center;padding:3px 7px;gap:3px;" aria-label="화면 확대하기">
+      <button type="button" class="zoom-btn" style="font-size:13px;padding:3px 6px;min-height:26px;" onclick="stepZoom(-12)">－</button>
+      <span style="font-size:10.5px;font-weight:900;color:#fff;white-space:nowrap;">확대하기</span>
+      <span class="zoom-val" id="zoomVal" style="font-size:10.5px;min-width:30px;">100%</span>
+      <button type="button" class="zoom-btn" style="font-size:13px;padding:3px 6px;min-height:26px;" onclick="stepZoom(12)">＋</button>
+    </div>
+    <span class="issue-pill"><span class="live-dot"></span>NO.18</span>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-bg-layer" id="heroBgLayer" aria-hidden="true"></div>
+    <div class="hero-sheen" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-kicker">
+        <span class="hero-kicker-bar"></span>
+        <span class="hero-kicker-text">Truck Tire Dealer · New Year Special</span>
+      </div>
+      <h1>2027 새해 첫 출발,<br><em>사장님 매장의 판</em>을 키우다.</h1>
+      <p class="hero-desc">
+        트럭·상용차 타이어 대리점 사장님만을 위해 1월 판매 타이밍, 부가가치세 1/25 마감, 업계 핵심 뉴스 4건, 매장 응대 멘트, 중순 타또 분석 예고까지 한 권에 압축했습니다.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num gold" data-count="2027">0</div><div class="hero-stat-label">신년 첫 18호</div></div>
+        <div class="hero-stat"><div class="hero-stat-num red">01.25</div><div class="hero-stat-label">부가세 확정 마감</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" data-count="4" data-suffix="건">0</div><div class="hero-stat-label">핵심 업계 뉴스</div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>2027 신년호 NO.18</span>
+      <span>트럭타이어 사장님 실전 영업 가이드</span>
+      <span>부가가치세 확정신고 1월 25일 마감</span>
+      <span>가변축 정기점검 의무 시행</span>
+      <span>1월 중순 타또 발표 · 19호 분석 예고</span>
+      <span>2027 신년호 NO.18</span>
+      <span>트럭타이어 사장님 실전 영업 가이드</span>
+      <span>부가가치세 확정신고 1월 25일 마감</span>
+      <span>가변축 정기점검 의무 시행</span>
+      <span>1월 중순 타또 발표 · 19호 분석 예고</span>
+    </div>
+  </div>
+
+  <div class="chip-bar" id="chipBar">
+    <a href="#diag" data-spy="diag" class="chip active">1초 체크</a>
+    <a href="#sales" data-spy="sales" class="chip">1월 판매전략</a>
+    <a href="#tax" data-spy="tax" class="chip">부가세 1/25</a>
+    <a href="#news" data-spy="news" class="chip">업계뉴스 4</a>
+    <a href="#scripts" data-spy="scripts" class="chip">응대멘트</a>
+    <a href="#tatto" data-spy="tatto" class="chip">타또 예고</a>
+    <a href="#price" data-spy="price" class="chip">가격표</a>
+    <a href="#event" data-spy="event" class="chip">분기 이벤트</a>
+    <a href="#share" data-spy="share" class="chip">카톡복사</a>
+  </div>
+
+  <main class="content">
+    <div style="margin-bottom:14px;background:#0f172a;border:1.5px solid #fde047;border-radius:11px;padding:9px 12px;font-size:12.5px;font-weight:800;color:#fff;text-align:center;">
+      🔍 글씨가 작으시면 <b style="color:#fde047;">화면 맨 위 [확대하기 ＋]</b> 버튼을 눌러 보세요! (스크롤해도 항상 따라다녀요)
+    </div>
+    <section id="intro-photo" class="reveal photo-card">
+      <img src="images/뉴오안운.jpg" alt="오늘도 안전운전 오안운">
+      <span class="photo-overlay-tag">2027 NEW YEAR · 오.안.운(오늘도 안전운전)</span>
+    </section>
+
+    <div class="line-draw"></div>
+
+    <!-- 00. Interactive 1월 매장 준비 자가진단 -->
+    <section id="diag" class="reveal">
+      <div class="diag-box">
+        <div class="diag-head">
+          <div class="diag-title">🔥 1월 매장 준비 1초 자가진단</div>
+          <div class="diag-pct" id="diagPct">0%</div>
+        </div>
+        <div class="tap-banner" style="background:rgba(255,255,255,0.12);border-color:rgba(247,233,181,0.55);color:#f7e9b5;">👇 해당되는 항목을 눌러서 직접 체크해 보세요!</div>
+        <div class="diag-bar-bg"><div class="diag-bar-fill" id="diagFill"></div></div>
+        <div class="diag-list">
+          <button type="button" class="diag-item" data-key="bs18_chk_1" onclick="toggleCheck(this)"><span class="diag-check">✓</span><span>1/11 전 12월분 세금계산서 누락 대조 완료</span></button>
+          <button type="button" class="diag-item" data-key="bs18_chk_2" onclick="toggleCheck(this)"><span class="diag-check">✓</span><span>겨울철 결빙 대비 전륜·구동축 잔여 홈 점검 시작</span></button>
+          <button type="button" class="diag-item" data-key="bs18_chk_3" onclick="toggleCheck(this)"><span class="diag-check">✓</span><span>설 연휴 전 물류 집중 교체용 주력 규격 재고 확보</span></button>
+          <button type="button" class="diag-item" data-key="bs18_chk_4" onclick="toggleCheck(this)"><span class="diag-check">✓</span><span>법인·단골 거래처 2027년 연간 교체 주기 상담</span></button>
+        </div>
+        <div class="diag-done" id="diagDone">🎉 축하합니다! 2027년 1월 매장 영업 준비 100% 완료!</div>
+      </div>
+    </section>
+
+    <div class="line-draw"></div>
+
+    <!-- 00-B. 상단 딜러 전용 참여존 (밝고 선명하게! 퀴즈 1 + 시작 출석 도장) -->
+    <section id="top-event" class="reveal" style="background:linear-gradient(135deg,#D71921 0%,#b8141b 55%,#7f1d1d 100%);border:2.5px solid #fde047;border-radius:16px;padding:18px 16px;color:#fff;box-shadow:0 14px 32px rgba(215,25,33,0.32);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+        <span style="background:#fde047;color:#1c1403;font-size:11px;font-weight:900;padding:4px 10px;border-radius:999px;">🏆 대리점 전용 이벤트 · 위/아래 2곳 완료!</span>
+        <span id="stampStatusTop" style="background:rgba(0,0,0,0.35);color:#fef08a;font-size:11.5px;font-weight:900;padding:4px 10px;border-radius:999px;">도장 0 / 2</span>
+      </div>
+      <div style="font-size:16px;font-weight:900;line-height:1.38;margin-bottom:6px;">① 시작 출석 체크 &amp; 재미있는 1초 퀴즈!</div>
+      <div style="font-size:12.6px;font-weight:800;line-height:1.5;color:#fef08a;margin-bottom:10px;background:rgba(0,0,0,0.26);padding:9px 11px;border-radius:10px;border:1px solid rgba(253,224,71,0.35);">🎁 <b>분기별 최다 참여 대리점</b>께 소정의 감사 선물을 드립니다!<br><span style="color:#fff;font-weight:700;font-size:12px;">※ 끝까지 다 읽어 보신 뒤 맨 아래에서 한 번 더 눌러야 출석 체크(2/2)가 최종 완료됩니다! (대리점당 1회 인정)</span></div>
+      <div style="display:grid;gap:8px;margin-bottom:12px;">
+        <input type="text" id="attDealerTop" class="att-input" style="background:#fff;color:#0f172a;border:2px solid #fde047;" placeholder="대리점명 입력 (예: 서해종합타이어)" maxlength="40" oninput="syncDealer(this.value)">
+        <button type="button" id="stampBtnTop" onclick="stampStep(1)" style="width:100%;border:none;border-radius:11px;background:#fde047;color:#1c1403;font-size:13.8px;font-weight:900;padding:12px;min-height:46px;">① 위쪽 시작 도장 찍기 (1/2)</button>
+      </div>
+      <div style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.35);border-radius:12px;padding:12px;">
+        <div style="font-size:12.5px;font-weight:900;color:#fef08a;margin-bottom:8px;">🎯 시작 퀴즈: 올해 대형 덤프 신차 등록 감소폭은?</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+          <button type="button" class="quiz-btn" style="font-size:12px;padding:9px 4px;min-height:40px;" onclick="answerQuizTop(this,false)">약 10%</button>
+          <button type="button" class="quiz-btn" style="font-size:12px;padding:9px 4px;min-height:40px;" onclick="answerQuizTop(this,false)">약 20%</button>
+          <button type="button" class="quiz-btn" style="font-size:12px;padding:9px 4px;min-height:40px;" onclick="answerQuizTop(this,true)">약 41%</button>
+        </div>
+        <div id="quizResultTop" class="quiz-result" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <div class="line-draw"></div>
+
+    <!-- 00-C. 3D 뒤집기 새해 대박 응원 카드 -->
+    <section class="reveal">
+      <div class="flip-scene" onclick="flipFortune()">
+        <div class="flip-card" id="fortuneCard">
+          <div class="flip-face flip-front shimmer-btn">
+            <b>🧧 눌러서 2027 대박 응원 한마디 뽑기!</b>
+            <span>터치하면 카드가 3D로 휙 뒤집혀요 👇</span>
+          </div>
+          <div class="flip-face flip-back">
+            <b id="fortuneText">올해도 무사고·대박 매출! 사장님 매장이 지역의 1등 명당입니다!</b>
+            <span>다시 눌러서 다른 응원 문구 뽑기 ↻</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="line-draw"></div>
+
+    <!-- 01. 1월 새해 판매 전략 -->
+    <section id="sales">
+      <div class="sec-head reveal">
+        <span class="sec-eyebrow">01 · 1월 매장 영업 전략</span>
+        <h2 class="sec-title">1월 새해, 매장 매출을<br>끌어올리는 3가지 타이밍</h2>
+        <p class="sec-sub">새해 첫 달 트럭타이어 대리점 사장님이 바로 실행할 수 있는 실전 포인트</p>
+      </div>
+      <div class="playbook-grid">
+        <article class="pb-card reveal-left">
+          <div class="pb-top"><span class="pb-num">STRATEGY 01</span><span class="pb-badge">안전·교체</span></div>
+          <h3>한파·블랙아이스 시즌 전륜·구동축 점검</h3>
+          <p>1월은 노면 결빙 사고가 가장 많은 달입니다. 오일·정비로 들어온 단골 차량의 잔여 홈·편마모를 함께 확인해 선제 교체를 권유하면 고객 신뢰와 객단가가 동시에 올라갑니다.</p>
+        </article>
+        <article class="pb-card reveal-left delay-1">
+          <div class="pb-top"><span class="pb-num">STRATEGY 02</span><span class="pb-badge">물류 성수기</span></div>
+          <h3>설 명절 전 장거리 배차 집중 대비</h3>
+          <p>명절 전후 택배·화물 물량이 몰리기 전에 미리 재고를 점검하고, “연휴 직전에 펑크 나면 운휴 손실이 더 큽니다”라는 메시지로 예약 교체를 유도하십시오.</p>
+        </article>
+        <article class="pb-card reveal-left delay-2">
+          <div class="pb-top"><span class="pb-num">STRATEGY 03</span><span class="pb-badge">단골 고정</span></div>
+          <h3>새해 법인·고정 거래처 연간 관리 제안</h3>
+          <p>1월은 물류사·지입차주가 한 해 정비 예산을 다시 짜는 시기입니다. 타이어 교체 주기표와 정기 공기압 체크를 묶어 제안하면 단발성 가격 흥정에서 벗어날 수 있습니다.</p>
+        </article>
+      </div>
+
+      <div class="gauge-card reveal">
+        <div class="gauge-head">
+          <span class="gauge-title">🛞 잔여 홈 안전 게이지</span>
+          <span class="gauge-mm" id="gaugeMM">6.0 mm</span>
+        </div>
+        <div class="gauge-sub">👇 동그란 버튼을 좌우로 밀어 보시면 안전 상태가 바로 바뀝니다!</div>
+        <input type="range" class="gauge-slider" id="gaugeSlider" min="1.6" max="12.0" step="0.2" value="6.0" oninput="updateGauge(this.value)">
+        <div class="gauge-status warn" id="gaugeStatus">🟡 점검 권장 구간 · 겨울철 결빙 전 미리 편마모·교체 일정을 잡아 주세요!</div>
+      </div>
+    </section>
+
+    <div class="line-draw"></div>
+
+    <!-- 02. 부가가치세 -->
+    <section id="tax">
+      <div class="sec-head reveal">
+        <span class="sec-eyebrow">02 · 1월 세무 체크</span>
+        <h2 class="sec-title">2026년 2기 부가가치세<br>1월 25일(월) 마감 체크</h2>
+      </div>
+      <p class="lead reveal">매년 1월 25일은 대리점 사장님들이 놓치기 쉬운 부가가치세 확정신고·납부 마감일입니다. 2027년 1월 25일은 월요일이라 기한이 미뤄지지 않습니다.</p>
+      <div class="kpi-row reveal">
+        <div class="kpi-box"><div class="kpi-label">12월분 월합계 세금계산서</div><div class="kpi-val">2027.01.11</div><div class="kpi-sub">월요일 발급·수취 마감</div></div>
+        <div class="kpi-box urgent"><div class="kpi-label">확정신고 · 납부 최종일</div><div class="kpi-val">2027.01.25</div><div class="kpi-sub">연휴 미적용 · 당일 마감</div></div>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>과세 유형</th><th>과세기간</th><th>차감 확인</th></tr></thead>
+          <tbody>
+            <tr><td class="type-col">개인 일반</td><td>26.7.1 ~ 12.31</td><td>10월 예정고지 세액</td></tr>
+            <tr><td class="type-col">법인 (대규모)</td><td>26.10.1 ~ 12.31</td><td>7~9월 예정신고분</td></tr>
+            <tr><td class="type-col">법인 (소규모)</td><td>26.7.1 ~ 12.31</td><td>10월 예정고지 세액</td></tr>
+            <tr><td class="type-col">간이과세자</td><td>26.1.1 ~ 12.31</td><td>7월 예정부과 세액</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="check-box reveal">
+        <div class="check-box-title">대리점 사장님 실무 체크 3가지</div>
+        <div class="check-item"><span class="check-icon">✓</span><span><b>매입세금계산서 누락 대조</b> — 타이어·소모품·외주 정비 내역을 1월 11일 전 홈택스 합계와 대조하십시오.</span></div>
+        <div class="check-item"><span class="check-icon">✓</span><span><b>무거래 세금계산서 주의</b> — 실제 거래 없는 발급·수취 시 가산세 4%가 적용됩니다.</span></div>
+        <div class="check-item"><span class="check-icon">✓</span><span><b>전자신고세액공제 확인</b> — 홈택스 전자신고 5,000원 공제 및 개별 세액은 세무사·126에서 확인하십시오.</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+          <a href="https://www.hometax.go.kr" class="card-cta-btn shimmer-btn" style="text-align:center;font-size:12.5px;padding:11px 8px;">홈택스 바로가기 →</a>
+          <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2273&amp;cntntsId=7694" class="card-cta-btn" style="background:#1e3a8a;text-align:center;font-size:12.5px;padding:11px 8px;">국세청 신고 안내 →</a>
+        </div>
+      </div>
+      <p class="fine-note">※ 본 안내는 2026년 12월 기준 현행 법령 및 국세청 안내를 토대로 작성되었습니다.</p>
+    </section>
+
+    <div class="line-draw"></div>
+
+    <!-- 03. 업계 뉴스 4건 (2026.12.24~12.29 최신 · 중복 없음) -->
+    <section id="news">
+      <div class="sec-head reveal">
+        <span class="sec-eyebrow">03 · 상용차 업계 소식</span>
+        <h2 class="sec-title">12월 15일 이후 최신 뉴스 4건</h2>
+        <p class="sec-sub">상용차매거진(cvinfo.com) 최신 기사 · 아래 검은 버튼을 누르면 기사 원문이 열립니다</p>
+      </div>
+      <div class="news-grid">
+        <article class="news-card reveal">
+          <div class="card-meta"><span class="card-tag red">덤프 시장</span><span class="card-date">2026.12.29</span></div>
+          <h3>2년 새 41% 줄어든 대형 덤프트럭 시장, 내년엔 반등할까?</h3>
+          <p class="card-body">올해 1~10월 25.5톤급 대형 덤프 신차 신규등록은 955대로 전년 대비 33.0%, 2년 전보다 41.3% 급감했습니다. 신차 교체가 미뤄지며 기존 차량 운행 기간이 길어지고 있습니다.</p>
+          <div class="sales-pt"><div class="sales-pt-label">사장님 영업 포인트</div><p>신차를 안 사고 기존 차를 더 오래 타면 교체용 385/65R22.5 타이어와 편마모 예방 점검 수요는 오히려 늘어납니다. 고정 덤프 고객의 교체 주기를 미리 챙기십시오.</p></div>
+          <a href="https://www.cvinfo.com/news/articleView.html?idxno=32116" class="card-cta-btn shimmer-btn">기사 원문 눌러서 보기 →</a>
+        </article>
+        <article class="news-card reveal delay-1">
+          <div class="card-meta"><span class="card-tag">안전 운전</span><span class="card-date">2026.12.29</span></div>
+          <h3>맵퍼스·한국도로공사, 2026년 모범화물운전자 810명 선발</h3>
+          <p class="card-body">아틀란트럭 주행 데이터 분석 결과, 모범화물운전자의 과속·급가속·급감속 등 위험운전 횟수는 전체 참여자 평균보다 약 93% 적은 것으로 나타났습니다.</p>
+          <div class="sales-pt"><div class="sales-pt-label">사장님 영업 포인트</div><p>급가속·급감속이 줄면 타이어 이상 마모와 발열 손상도 크게 감소합니다. “안전운전 습관 + 적정 공기압 관리”로 연비·수명 동시 절감을 제안해 보십시오.</p></div>
+          <a href="https://www.cvinfo.com/news/articleView.html?idxno=32283" class="card-cta-btn shimmer-btn">기사 원문 눌러서 보기 →</a>
+        </article>
+        <article class="news-card reveal delay-2">
+          <div class="card-meta"><span class="card-tag">정책 · 예산</span><span class="card-date">2026.12.28</span></div>
+          <h3>노후경유차 조기폐차 지원 축소…4등급 지원 물량 25%↓</h3>
+          <p class="card-body">2026년 끝으로 5등급 지원이 종료되고, 2027년 4등급 조기폐차 지원 물량도 25% 줄어듭니다. 수송부문 배출저감 예산은 전년보다 34.7% 감소한 1,171억 원으로 확정됐습니다.</p>
+          <div class="sales-pt"><div class="sales-pt-label">사장님 영업 포인트</div><p>지원 축소로 4·5등급 노후 화물차 보유 기간이 길어지면서 하체·타이어 정비 수요가 꾸준합니다. 검사 전 타이어 상태 선제 점검을 안내하기 딱 좋은 시기입니다.</p></div>
+          <a href="https://www.cvinfo.com/news/articleView.html?idxno=32270" class="card-cta-btn shimmer-btn">기사 원문 눌러서 보기 →</a>
+        </article>
+        <article class="news-card reveal delay-3">
+          <div class="card-meta"><span class="card-tag">전기 트럭</span><span class="card-date">2026.12.24</span></div>
+          <h3>국내 1호 대형 전기트럭 운행 1년…연료 20~30% 절감</h3>
+          <p class="card-body">냉동 윙바디용 대형 전기트럭(볼보 FH Electric)의 1년 실운행 결과, 디젤 대비 연료비 20~30% 절감과 저소음·무배출 효과가 현장 물류센터에서 확인됐습니다.</p>
+          <div class="sales-pt"><div class="sales-pt-label">사장님 영업 포인트</div><p>전기트럭은 무거운 배터리 하중과 초반 높은 토크 때문에 타이어 마모가 빠릅니다. 앞으로 물류사 상담에서 하중지수·내마모 성능을 강조할 근거가 됩니다.</p></div>
+          <a href="https://www.cvinfo.com/news/articleView.html?idxno=32118" class="card-cta-btn shimmer-btn">기사 원문 눌러서 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="line-draw"></div>
+
+    <!-- 04. 응대 스크립트 3선 -->
+    <section id="scripts">
+      <div class="sec-head reveal">
+        <span class="sec-eyebrow">04 · 현장 응대 팁</span>
+        <h2 class="sec-title">카운터에서 바로 쓰는<br>20초 실전 응대 멘트 3선</h2>
+      </div>
+      <div class="tap-banner reveal">👇 아래 질문 카드를 눌러 보시면 응대 멘트가 펼쳐집니다!</div>
+
+      <div class="acc-list reveal">
+        <div class="acc-item open">
+          <button type="button" class="acc-btn" onclick="toggleAcc(this)">
+            <div>
+              <span class="acc-q-tag">SITUATION 01 · 가격 비교</span>
+              <div class="acc-q-text">“중국산·저가 타이어가 훨씬 싼데 굳이 바꿔야 하나요?”</div>
+            </div>
+            <span class="acc-toggle-pill">▲ 닫기</span>
+          </button>
+          <div class="acc-panel" style="max-height: 280px;">
+            <div class="acc-inner">
+              “사장님, 처음 살 때 몇만 원 싼 것보다 <b>한 본으로 몇만 km를 더 타느냐가 진짜 남는 돈</b>입니다. 10만 km 기준 교체 주기가 한 번만 줄어들고 펑크·운휴 하루만 빠져도 타이어값 차이는 바로 역전됩니다.”
+              <div class="acc-tip">💡 팁: 전륜·장거리 고속 주행 차량일수록 안전과 CPK(km당 비용)를 먼저 짚어 주세요.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button type="button" class="acc-btn" onclick="toggleAcc(this)">
+            <div>
+              <span class="acc-q-tag">SITUATION 02 · 운임 부담</span>
+              <div class="acc-q-text">“운임은 그대로고 경유값만 비싼데 비용을 줄이고 싶어요.”</div>
+            </div>
+            <span class="acc-toggle-pill">👇 눌러서 열기</span>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-inner">
+              “그래서 타이어가 더 중요합니다. <b>공기압 관리와 편마모 예방</b>만 잘해도 연비 손실이 확 줄어듭니다. 이번 새해엔 교체 주기표 만들어 드릴 테니 정비 비용부터 같이 아껴 보시죠.”
+              <div class="acc-tip">💡 팁: 당장 교체하지 않더라도 무료 공기압 체크로 재방문 계기를 만드세요.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button type="button" class="acc-btn" onclick="toggleAcc(this)">
+            <div>
+              <span class="acc-q-tag">SITUATION 03 · 교체 보류</span>
+              <div class="acc-q-text">“아직 조금 더 탈 수 있을 것 같은데 봄에 바꿀게요.”</div>
+            </div>
+            <span class="acc-toggle-pill">👇 눌러서 열기</span>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-inner">
+              “1월엔 눈길·블랙아이스 때문에 <b>제동 거리가 평소보다 두 배 가까이</b> 늘어납니다. 홈이 얕아진 상태에서 설 연휴 배차까지 겹치면 위험하니, 안전한 쪽부터 미리 잡아 두시는 게 마음 편합니다.”
+              <div class="acc-tip">💡 팁: 잔여 홈을 직접 보여드리며 “전륜 2본만 우선”처럼 부담을 낮춰 제안하세요.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="line-draw"></div>
+
+    <!-- 05. 타또 예고 -->
+    <section id="tatto" class="reveal">
+      <div class="tatto-card">
+        <span class="tatto-badge">★ 1월 중순 특별 예고 · 제19호</span>
+        <h3>1월 중순 타또 추첨 방송 직후,<br>결과 + 분석까지 완벽하게 정리합니다</h3>
+        <ul class="tatto-list">
+          <li>공식 유튜브 추첨 방송 주요 장면 고화질 캡처</li>
+          <li>당첨자 전체 리스트 & 당첨 대리점 홍보 소개</li>
+          <li>지역·참여 규격별 <b>당첨 경향 & 판매 연계 인사이트 분석</b></li>
+        </ul>
+        <a href="https://www.youtube.com/@Bridgestone_korea" class="yt-btn shimmer-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span>브리지스톤 공식 유튜브 바로가기</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="line-draw"></div>
+
+    <!-- 06. 가격표 -->
+    <section id="price" class="reveal">
+      <div class="sec-head">
+        <span class="sec-eyebrow">05 · 권장 소비자 가격표</span>
+        <h2 class="sec-title">타이어 권장 소비자 가격표</h2>
+      </div>
+      <div class="tap-banner">👇 가격표 이미지를 누르면 전체 화면으로 크게 확대됩니다!</div>
+      <div class="price-wrap" onclick="openLightbox('images/타이어_권장_소비자_가격표.png')">
+        <img src="images/타이어_권장_소비자_가격표.png" alt="타이어 권장 소비자 가격표">
+        <span class="price-hint">🔍 눌러서 크게 보기</span>
+      </div>
+    </section>
+
+    <div class="line-draw"></div>
+
+    <!-- 00-B. 분기별 열독·참여 우수 대리점 이벤트 -->
+    <section id="event" class="reveal">
+      <div class="quiz-box">
+        <span class="quiz-badge">🎯 재미로 푸는 1초 퀴즈</span>
+        <div class="quiz-q">2026년 2기 부가가치세 확정신고 마감일은 언제일까요?</div>
+        <div class="quiz-opts">
+          <button type="button" class="quiz-btn" onclick="answerQuiz(this, false)">① 1월 15일</button>
+          <button type="button" class="quiz-btn" onclick="answerQuiz(this, true)">② 1월 25일</button>
+          <button type="button" class="quiz-btn" onclick="answerQuiz(this, false)">③ 1월 31일</button>
+        </div>
+        <div class="quiz-result" id="quizResult"></div>
+      </div>
+
+      <div class="event-card">
+        <span class="event-badge">🏆 2027 1분기 특별 이벤트</span>
+        <h3>뉴스레터를 가장 열심히 보신<br><em>우수 대리점</em>께 선물을 드립니다!</h3>
+        <div class="event-steps">
+          <div class="event-step"><span class="event-step-num">1</span><span>매달 발행되는 뉴스레터 열독 & 아래 출석 체크 참여</span></div>
+          <div class="event-step"><span class="event-step-num">2</span><span>분기별(1~3월 · 4~6월 · 7~9월 · 10~12월) 최다 참여 대리점 집계</span></div>
+          <div class="event-step"><span class="event-step-num">3</span><span>우수 참여 대리점 선정 및 감사 선물 증정!</span></div>
+        </div>
+        <p class="event-note">※ 끝까지 다 읽어 보신 뒤 아래 완독 도장을 한 번 더 눌러야 최종 출석 체크(2/2)가 완료됩니다. (한 대리점당 회차별 1회 인정 · 세부 선정 기준 및 증정 선물은 추후 안내)</p>
+        <div class="att-form">
+          <div class="att-form-title">② 끝까지 읽으셨다면 마지막 완독 도장! (<span id="stampStatusBot">도장 0 / 2</span>)</div>
+          <input type="text" id="attDealer" class="att-input" placeholder="대리점명 직접 입력 (위와 자동 연동!)" maxlength="40" autocomplete="organization" oninput="syncDealer(this.value)">
+          <button type="button" id="stampBtnBot" class="att-submit shimmer-btn" onclick="stampStep(2)">② 아래쪽 완독 도장 찍기 (2/2)</button>
+          <div class="att-done" id="attDone"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. 카톡 공유 문구 (최종 B형 그대로!) -->
+    <section id="share" class="reveal">
+      <div class="copy-card">
+        <div class="copy-head">
+          <span class="copy-title">💬 같은 직원·동료에게 전달하기</span>
+          <span class="copy-pill">딜러·내부 공유용</span>
+        </div>
+        <div class="copy-text-box" id="kakaoMsg">📢 브리지스톤 LTR 뉴스레터 제18호 발행! (2027 새해 첫 호)
+—————————————————
+✅ 1. 1/25 부가세 확정신고 마감!
+   - 놓치면 가산세, 대리점 필수 체크 3가지
+🚚 2. 대형 덤프 신차 -41%, 기존 차 관리 포인트
+   - 운행 기간 연장 → 교체 타이어 점검 영업 타이밍!
+📌 3. 모범화물운전자 · 노후경유차 · 전기트럭 최신 소식
+   - 12월 15일 이후 최신 기사 4건 + 타이어 연결 팁
+💬 4. 매장 20초 응대 &amp; 다음 타또 예고
+   - “왜 브리지스톤?” 한 줄 멘트 + 1등 명당 기대!
+
+🎁 위·아래 출석체크(2/2) 참여 시 분기별 최다 참여 대리점께 소정의 감사 선물을 드립니다!
+—————————————————
+👇 지금 바로 눌러서 확인하기
+https://bs-newsletter.vercel.app/test-18.html</div>
+        <div class="copy-btn-row">
+          <button type="button" class="btn-kakao shimmer-btn" onclick="copyText('kakaoMsg', '공유 문구가 복사되었어요!')">카톡 문구 복사</button>
+          <button type="button" class="btn-dark" onclick="copyRaw('https://bs-newsletter.vercel.app/test-18.html', '뉴스레터 링크가 복사되었어요!')">링크만 복사</button>
+        </div>
+      </div>
+
+    <div style="height:8px"></div>
+    </section>
+
+    <section class="closing reveal">
+      <p class="closing-eyebrow">2027 Closing Note</p>
+      <p>새해에도 현장에서 땀 흘리시는 트럭타이어 대리점 사장님들의 매장 수익과 안전 운행에 실질적인 도움이 되는 정보로 찾아뵙겠습니다. 중순 타또 방송 직후 제19호 분석편으로 다시 인사드리겠습니다.</p>
+      <p class="closing-sign">브리지스톤타이어 프로덕트 솔루션 파트 정기현 올림</p>
+      <div class="clap-wrap">
+        <button type="button" class="clap-btn shimmer-btn" onclick="tapClap(event)">👏 오늘도 오.안.운! 응원하기 (<span id="clapCount">0</span>)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Solutions for your journey · Bridgestone Tire Sales Korea</p>
+    <p>발행월: 2027년 1월 (제18호 신년호)</p>
+  </footer>
+</div>
+
+<button type="button" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">↑</button>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <a href="https://bs-newsletter.vercel.app/index.html" class="archive-btn">아카이브 목록으로 이동</a>
+    <button type="button" class="quick-copy-btn shimmer-btn" onclick="copyText('kakaoMsg', '카톡 문구가 복사되었어요!')">카톡 복사</button>
+  </div>
+</div>
+
+<div id="lightbox">
+  <button type="button" id="lightbox-close" onclick="closeLightbox()" aria-label="닫기">×</button>
+  <img id="lightbox-img" src="" alt="크게 보기" style="transition:transform 0.2s ease;">
+  <div class="lb-tools">
+    <button type="button" class="lb-btn" onclick="lbZoom(-0.4)">－ 축소</button>
+    <button type="button" class="lb-btn" onclick="lbZoom(0)">원본</button>
+    <button type="button" class="lb-btn" onclick="lbZoom(0.4)">＋ 확대</button>
+  </div>
+</div>
+
+<script>
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(function() { t.classList.remove('show'); }, 2200);
+  }
+  function copyRaw(text, msg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    showToast(ok ? msg : '위 문구를 길게 눌러 복사해 주세요');
+  }
+  function copyText(id, msg) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    copyRaw(el.innerText || el.textContent, msg);
+  }
+
+  function toggleAcc(btn) {
+    var item = btn.closest('.acc-item');
+    var panel = item.querySelector('.acc-panel');
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item').forEach(function(it) {
+      it.classList.remove('open');
+      it.querySelector('.acc-panel').style.maxHeight = null;
+      var pill = it.querySelector('.acc-toggle-pill');
+      if (pill) pill.textContent = '👇 눌러서 열기';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+      var activePill = item.querySelector('.acc-toggle-pill');
+      if (activePill) activePill.textContent = '▲ 닫기';
+    }
+  }
+
+  function updateDiagUI() {
+    var items = document.querySelectorAll('.diag-item');
+    var checked = 0;
+    items.forEach(function(el) { if (el.classList.contains('checked')) checked++; });
+    var pct = items.length ? Math.round((checked / items.length) * 100) : 0;
+    var pctEl = document.getElementById('diagPct');
+    var fillEl = document.getElementById('diagFill');
+    var doneEl = document.getElementById('diagDone');
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (fillEl) fillEl.style.width = pct + '%';
+    if (doneEl) doneEl.classList.toggle('show', pct === 100);
+  }
+  function toggleCheck(btn) {
+    var key = btn.getAttribute('data-key');
+    var on = !btn.classList.contains('checked');
+    btn.classList.toggle('checked', on);
+    try { localStorage.setItem(key, on ? '1' : '0'); } catch (e) {}
+    updateDiagUI();
+    if (on) showToast('체크 완료! 👍');
+  }
+
+  function answerQuiz(btn, isRight) {
+    var box = btn.closest('.quiz-box');
+    box.querySelectorAll('.quiz-btn').forEach(function(b) { b.classList.remove('right', 'wrong'); });
+    var res = document.getElementById('quizResult');
+    if (isRight) {
+      btn.classList.add('right');
+      res.className = 'quiz-result ok';
+      res.textContent = '🎉 정답입니다! 2027년 1월 25일(월) 마감, 놓치지 마시고 아래 출석 도장도 꾹 눌러 주세요!';
+      burstConfetti(btn);
+    } else {
+      btn.classList.add('wrong');
+      res.className = 'quiz-result no';
+      res.textContent = '아깝네요! 위의 ‘1월 세무 체크’ 날짜를 살짝 보시면 바로 보여요 😊 다시 눌러 보세요!';
+    }
+  }
+  function burstConfetti(originEl) {
+    var rect = originEl && originEl.getBoundingClientRect ? originEl.getBoundingClientRect() : null;
+    var cx = rect ? (rect.left + rect.width / 2) : window.innerWidth / 2;
+    var cy = rect ? (rect.top + rect.height / 2) : window.innerHeight * 0.5;
+    var colors = ['#D71921', '#fde047', '#ff3b45', '#d4af37', '#22c55e', '#38bdf8', '#f97316', '#ffffff'];
+    var shapes = ['🎉', '✨', '🎊', '⭐', '🔥'];
+    for (var i = 0; i < 42; i++) {
+      var el = document.createElement('span');
+      el.className = 'confetti-dot';
+      var isEmoji = i % 6 === 0;
+      if (isEmoji) {
+        el.textContent = shapes[i % shapes.length];
+        el.style.fontSize = (20 + Math.random() * 10) + 'px';
+      } else {
+        el.style.width = (8 + Math.random() * 7) + 'px';
+        el.style.height = (10 + Math.random() * 8) + 'px';
+        el.style.borderRadius = (Math.random() > 0.5 ? '50%' : '2px');
+        el.style.background = colors[i % colors.length];
+      }
+      el.style.left = cx + 'px';
+      el.style.top = cy + 'px';
+      el.style.opacity = '1';
+      el.style.transform = 'translate(-50%, -50%) scale(1)';
+      el.style.transition = 'transform ' + (0.85 + Math.random() * 0.55).toFixed(2) + 's cubic-bezier(0.15, 0.85, 0.35, 1), opacity 1.2s ease-out';
+      document.body.appendChild(el);
+      (function(node) {
+        var angle = -Math.PI * 0.92 + Math.random() * Math.PI * 0.84;
+        var dist = 90 + Math.random() * 210;
+        var dx = Math.cos(angle) * dist;
+        var dy = Math.sin(angle) * dist + (Math.random() * 90);
+        var rot = (Math.random() - 0.5) * 900;
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            node.style.transform = 'translate(calc(-50% + ' + dx.toFixed(0) + 'px), calc(-50% + ' + (dy + 130).toFixed(0) + 'px)) rotate(' + rot.toFixed(0) + 'deg) scale(0.7)';
+            node.style.opacity = '0';
+          });
+        });
+        setTimeout(function() { if (node.parentNode) node.parentNode.removeChild(node); }, 1550);
+      })(el);
+    }
+  }
+
+  var FORTUNES = [
+    '올해도 무사고·대박 매출! 사장님 매장이 지역의 1등 명당입니다! 🔥',
+    '운임은 그대로여도 단골 신뢰는 두 배! 2027년 탄탄대로만 달리세요! 🏆',
+    '이번 1월, 전화 한 통이 연간 법인 계약으로 돌아오는 한 해가 됩니다! 📞',
+    '1월 중순 타또 방송, 이번엔 우리 매장에서도 대박 1등 나와라! 🎉',
+    '겨울길 안전 지키는 사장님의 꼼꼼한 점검이 최고의 영업 무기입니다! 💪'
+  ];
+  var fortuneIdx = 0;
+  function flipFortune() {
+    var card = document.getElementById('fortuneCard');
+    var txt = document.getElementById('fortuneText');
+    if (!card || !txt) return;
+    if (card.classList.contains('flipped')) {
+      card.classList.remove('flipped');
+      setTimeout(function() {
+        fortuneIdx = (fortuneIdx + 1) % FORTUNES.length;
+        txt.textContent = FORTUNES[fortuneIdx];
+        card.classList.add('flipped');
+      }, 320);
+    } else {
+      txt.textContent = FORTUNES[fortuneIdx];
+      card.classList.add('flipped');
+      fortuneIdx = (fortuneIdx + 1) % FORTUNES.length;
+    }
+  }
+  function updateGauge(v) {
+    var val = parseFloat(v);
+    var mm = document.getElementById('gaugeMM');
+    var st = document.getElementById('gaugeStatus');
+    if (mm) mm.textContent = val.toFixed(1) + ' mm';
+    if (!st) return;
+    if (val >= 7.0) {
+      st.className = 'gauge-status safe';
+      st.textContent = '🟢 안전 구간 · 배수·제동 여유 충분! 공기압만 주기적으로 체크하세요.';
+    } else if (val >= 4.0) {
+      st.className = 'gauge-status warn';
+      st.textContent = '🟡 점검 권장 구간 · 겨울철 결빙 전 미리 편마모·교체 일정을 잡아 주세요!';
+    } else {
+      st.className = 'gauge-status danger';
+      st.textContent = '🔴 위험 구간! 눈·비 제동거리가 크게 늘어나니 즉시 교체를 권유하세요!';
+    }
+  }
+  function tapClap(e) {
+    var c = 0;
+    try { c = parseInt(localStorage.getItem('bs18_claps') || '0', 10) + 1; localStorage.setItem('bs18_claps', String(c)); } catch (err) { c++; }
+    var el = document.getElementById('clapCount');
+    if (el) el.textContent = c;
+    var emojis = ['👏', '🔥', '💪', '🏆', '🎉'];
+    var pop = document.createElement('span');
+    pop.className = 'clap-pop';
+    pop.textContent = emojis[c % emojis.length];
+    var x = (e && e.clientX) ? e.clientX : window.innerWidth / 2;
+    var y = (e && e.clientY) ? e.clientY : window.innerHeight - 160;
+    pop.style.left = (x - 14 + (Math.random() * 24 - 12)) + 'px';
+    pop.style.top = (y - 20) + 'px';
+    document.body.appendChild(pop);
+    setTimeout(function() { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 1050);
+  }
+
+  function answerQuizTop(btn, isRight) {
+    var box = btn.parentNode;
+    box.querySelectorAll('.quiz-btn').forEach(function(b) { b.classList.remove('right', 'wrong'); });
+    var res = document.getElementById('quizResultTop');
+    if (isRight) {
+      btn.classList.add('right');
+      res.className = 'quiz-result ok';
+      res.textContent = '🎉 정답! 2년 새 41.3% 급감! 기존 덤프 타이어 점검이 핵심입니다.';
+      burstConfetti(btn);
+    } else {
+      btn.classList.add('wrong');
+      res.className = 'quiz-result no';
+      res.textContent = '아쉬워요! 힌트: 아래 3번 ‘상용차 업계 소식’ 첫 번째 글!';
+    }
+  }
+  function syncDealer(val) {
+    var t = document.getElementById('attDealerTop');
+    var b = document.getElementById('attDealer');
+    if (t && t.value !== val) t.value = val;
+    if (b && b.value !== val) b.value = val;
+  }
+  function stampStep(step) {
+    var t = document.getElementById('attDealerTop');
+    var b = document.getElementById('attDealer');
+    var d = ((t && t.value) || (b && b.value) || '').trim();
+    if (!d) { showToast('대리점 이름을 먼저 입력해 주세요!'); if (step === 1 && t) t.focus(); else if (b) b.focus(); return; }
+    syncDealer(d);
+    try {
+      localStorage.setItem('bs18_att_dealer', d);
+      localStorage.setItem(step === 1 ? 'bs18_stamp_top' : 'bs18_stamp_bot', '1');
+    } catch (e) {}
+    updateAttUI();
+    var s1 = false, s2 = false;
+    try { s1 = localStorage.getItem('bs18_stamp_top') === '1'; s2 = localStorage.getItem('bs18_stamp_bot') === '1'; } catch (e) {}
+    if (s1 && s2) { burstConfetti(document.getElementById(step === 1 ? 'stampBtnTop' : 'stampBtnBot')); showToast('🏆 위·아래 도장 2/2 완독 완료!'); }
+    else { showToast(step === 1 ? '① 시작 도장 완료! 맨 아래 도장도 찍어 주세요 👇' : '② 아래 도장 완료! 맨 위 도장도 찍어 주세요 ☝'); }
+  }
+  function updateAttUI() {
+    var d = '';
+    try { d = localStorage.getItem('bs18_att_dealer') || ''; } catch (e) {}
+    var done = document.getElementById('attDone');
+    var inp = document.getElementById('attDealer');
+    if (d && inp && !inp.value) inp.value = d;
+    var s1 = false, s2 = false;
+    try { s1 = localStorage.getItem('bs18_stamp_top') === '1'; s2 = localStorage.getItem('bs18_stamp_bot') === '1'; } catch (e) {}
+    var cnt = (s1 ? 1 : 0) + (s2 ? 1 : 0);
+    var stTop = document.getElementById('stampStatusTop');
+    var stBot = document.getElementById('stampStatusBot');
+    var btTop = document.getElementById('stampBtnTop');
+    var btBot = document.getElementById('stampBtnBot');
+    var inpTop = document.getElementById('attDealerTop');
+    if (d && inpTop && !inpTop.value) inpTop.value = d;
+    if (stTop) stTop.textContent = '도장 ' + cnt + ' / 2';
+    if (stBot) stBot.textContent = '도장 ' + cnt + ' / 2';
+    if (btTop) btTop.textContent = s1 ? '✅ 위쪽 시작 도장 완료!' : '① 위쪽 시작 도장 찍기 (1/2)';
+    if (btBot) btBot.textContent = s2 ? '✅ 아래쪽 완독 도장 완료!' : '② 아래쪽 완독 도장 찍기 (2/2)';
+    if (done && d && cnt > 0) {
+      done.textContent = cnt === 2
+        ? ('🏆 ' + d + ' · 위/아래 도장 2/2 완독 참여 완료!')
+        : ('👍 ' + d + ' · 도장 ' + cnt + '/2 완료! 남은 한 곳도 눌러 주세요.');
+      done.classList.add('show');
+    }
+  }
+  function submitAttendance() {
+    var inp = document.getElementById('attDealer');
+    var d = (inp ? inp.value : '').trim();
+    if (!d) { showToast('대리점 이름을 입력해 주세요!'); if (inp) inp.focus(); return; }
+    try { localStorage.setItem('bs18_att_dealer', d); } catch (e) {}
+    updateAttUI();
+    showToast('출석 체크 완료! 감사해요 👍');
+  }
+
+  var pageZoom = 100;
+  function stepZoom(delta) {
+    var next = Math.max(88, Math.min(148, pageZoom + delta));
+    if (next === pageZoom) return;
+    var prevY = window.scrollY;
+    var ratio = next / pageZoom;
+    pageZoom = next;
+    var mainEl = document.querySelector('main.content');
+    if (mainEl) {
+      mainEl.style.zoom = pageZoom + '%';
+    }
+    var zv = document.getElementById('zoomVal');
+    if (zv) zv.textContent = pageZoom + '%';
+    requestAnimationFrame(function() {
+      window.scrollTo({ top: Math.round(prevY * ratio), behavior: 'auto' });
+    });
+    showToast('화면 확대 ' + pageZoom + '%');
+  }
+  var lbScale = 1;
+  function lbZoom(delta) {
+    lbScale = delta === 0 ? 1 : Math.max(1, Math.min(3.4, lbScale + delta));
+    var img = document.getElementById('lightbox-img');
+    if (img) img.style.transform = 'scale(' + lbScale.toFixed(2) + ')';
+  }
+  function openLightbox(src) {
+    lbScale = 1;
+    var img = document.getElementById('lightbox-img');
+    if (img) { img.src = src; img.style.transform = 'scale(1)'; }
+    document.getElementById('lightbox').classList.add('show');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('show');
+  }
+
+  (function() {
+    // Load saved checklist state (read-only at load)
+    document.querySelectorAll('.diag-item').forEach(function(el) {
+      try {
+        if (localStorage.getItem(el.getAttribute('data-key')) === '1') {
+          el.classList.add('checked');
+        }
+      } catch (e) {}
+    });
+    updateDiagUI();
+    updateAttUI();
+    try {
+      var savedClaps = parseInt(localStorage.getItem('bs18_claps') || '0', 10);
+      var cc = document.getElementById('clapCount');
+      if (cc && savedClaps > 0) cc.textContent = savedClaps;
+    } catch (e) {}
+
+    var bar = document.getElementById('scroll-progress');
+    var heroBg = document.getElementById('heroBgLayer');
+    var toTop = document.getElementById('toTop');
+    function onScroll() {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - doc.clientHeight;
+      var pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      if (heroBg && window.scrollY < 750) {
+        heroBg.style.transform = 'translateY(' + (window.scrollY * 0.24).toFixed(1) + 'px) scale(1.06)';
+      }
+      if (toTop) toTop.classList.toggle('show', window.scrollY > 420);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    document.querySelectorAll('[data-count]').forEach(function(el) {
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      var suffix = el.getAttribute('data-suffix') || '';
+      var dur = 900; var t0 = null;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+
+    var targets = document.querySelectorAll('.reveal, .reveal-left, .line-draw, .photo-card');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -22px 0px' });
+      targets.forEach(function(el) { io.observe(el); });
+    } else {
+      targets.forEach(function(el) { el.classList.add('is-visible'); });
+    }
+
+    var chips = document.querySelectorAll('[data-spy]');
+    var sections = Array.prototype.map.call(chips, function(c) {
+      return document.getElementById(c.getAttribute('data-spy'));
+    }).filter(Boolean);
+    if ('IntersectionObserver' in window && sections.length) {
+      var spy = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var id = entry.target.id;
+            chips.forEach(function(c) {
+              var active = c.getAttribute('data-spy') === id;
+              c.classList.toggle('active', active);
+              if (active && c.scrollIntoView) {
+                c.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -62% 0px', threshold: 0 });
+      sections.forEach(function(s) { spy.observe(s); });
+    }
+  })();
+</script>
+</body>
+</html>
