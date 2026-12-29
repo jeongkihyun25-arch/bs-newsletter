@@ -689,6 +689,9 @@
     transition: transform 0.14s ease;
   }
   .clap-btn:active { transform: scale(0.92); }
+  .clap-hint { margin-top: 10px; font-size: 13px; font-weight: 700; color: #475569; line-height: 1.4; min-height: 19px; }
+  .clap-hint.clap-hint-live { color: #D71921; animation: clapHintIn 0.35s ease; }
+  @keyframes clapHintIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
   .clap-pop {
     position: fixed; font-size: 26px; pointer-events: none; z-index: 99999;
     animation: popFloat 1s ease-out forwards;
@@ -915,6 +918,11 @@
     </section>
 
     <div class="line-draw"></div>
+
+    <!-- 👏 실시간 응원 알림 바 -->
+    <div id="clapBar" style="display:flex;align-items:center;justify-content:center;text-align:center;background:#fff7ed;border:1.5px solid #fb923c;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:12.5px;font-weight:900;color:#9a3412;line-height:1.4;box-shadow:0 4px 12px rgba(251,146,60,0.18);">
+      <span id="clapBarText">👏 끝까지 보시고 맨 아래에서 응원 박수 부탁드려요! 큰 힘이 됩니다 😊</span>
+    </div>
 
     <!-- 00-B. 상단 딜러 전용 참여존 (밝고 선명하게! 퀴즈 1 + 시작 출석 도장) -->
     <section id="top-event" class="reveal" style="background:linear-gradient(135deg,#D71921 0%,#b8141b 55%,#7f1d1d 100%);border:2.5px solid #fde047;border-radius:16px;padding:18px 16px;color:#fff;box-shadow:0 14px 32px rgba(215,25,33,0.32);">
@@ -1237,7 +1245,10 @@ https://bs-newsletter.vercel.app/test-18.html</div>
       <p>새해에도 현장에서 땀 흘리시는 트럭타이어 대리점 사장님들의 매장 수익과 안전 운행에 실질적인 도움이 되는 정보로 찾아뵙겠습니다. 중순 타또 방송 직후 제19호 분석편으로 다시 인사드리겠습니다.</p>
       <p class="closing-sign">브리지스톤타이어 프로덕트 솔루션 파트 정기현 올림</p>
       <div class="clap-wrap">
-        <button type="button" class="clap-btn shimmer-btn" onclick="tapClap(event)">👏 오늘도 오.안.운! 응원하기 (<span id="clapCount">0</span>)</button>
+        <button type="button" id="clapBtn" class="clap-btn shimmer-btn" onclick="tapClap(event)">👏 오늘도 오.안.운! 응원하기 (<span id="clapCount">0</span>)</button>
+        <p class="clap-hint" id="clapHint">눌러 주시면 큰 힘이 됩니다! 😊</p>
+        <p style="margin-top:4px;font-size:12px;font-weight:600;color:#64748b;line-height:1.4;">✨ 눌러 주신 응원은 모든 참여 대리점 분께 함께 보여집니다!</p>
+        <button type="button" id="toClapBar" onclick="scrollToClapBar()" style="display:none;margin-top:10px;border:1.5px solid #fb923c;background:#fff7ed;color:#9a3412;border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:900;cursor:pointer;align-items:center;justify-content:center;">⬆️ 맨 위 응원 배너 보러 가기</button>
       </div>
     </section>
   </main>
@@ -1292,6 +1303,59 @@ https://bs-newsletter.vercel.app/test-18.html</div>
         + '&quizBot=' + (quizBotOk ? 1 : 0)
         + '&ts=' + encodeURIComponent(new Date().toISOString());
       fetch(API_URL + '?' + params, { method: 'GET', mode: 'no-cors' }).catch(function(){});
+    } catch (e) {}
+  }
+  // 👏 오늘도 오.안.운! 응원 박수 — 전국 전체 합산 카운터 (미연결/오류 시 localStorage 표시)
+  var clapRemote = false;
+  var clapTotal = 0;
+  var CLAP_HINT_DEFAULT = '눌러 주시면 큰 힘이 됩니다! 😊';
+  var CLAP_BAR_DEFAULT = '👏 끝까지 보시고 맨 아래에서 응원 박수 부탁드려요! 큰 힘이 됩니다 😊';
+  function showClapCount(n) {
+    var el = document.getElementById('clapCount');
+    if (el) el.textContent = n;
+  }
+  function scrollToClapBar() {
+    var bar = document.getElementById('clapBar');
+    if (bar && bar.scrollIntoView) bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function showClapLatest(dealer, n) {
+    var el = document.getElementById('clapHint');
+    var bar = document.getElementById('clapBarText');
+    if (!dealer) {
+      if (el) { el.textContent = CLAP_HINT_DEFAULT; el.classList.remove('clap-hint-live'); }
+      if (bar) bar.textContent = CLAP_BAR_DEFAULT;
+      return;
+    }
+    var cnt = (n != null && n !== '' && !isNaN(Number(n))) ? Number(n) : null;
+    var msg = cnt != null
+      ? ('🎉 방금 ' + dealer + '에서 ' + cnt + '번째 응원 박수를 보내 주셨습니다!')
+      : ('🎉 방금 ' + dealer + '에서 응원 박수를 보내 주셨습니다!');
+    var barMsg = cnt != null
+      ? ('👏 방금 ' + dealer + '에서 ' + cnt + '번째 응원 박수를 보내 주셨습니다! 끝까지 보시고 응원 부탁드려요 😊')
+      : ('👏 방금 ' + dealer + '에서 응원 박수를 보내 주셨습니다! 끝까지 보시고 응원 부탁드려요 😊');
+    if (bar) bar.textContent = barMsg;
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('clap-hint-live');
+    void el.offsetWidth;
+    el.classList.add('clap-hint-live');
+  }
+  function loadClapTotal() {
+    try {
+      fetch(API_URL + '?action=claps&issue=18', { method: 'GET' })
+        .then(function(res) { return res.json(); })
+        .then(function(raw) {
+          if (raw && raw.claps != null) {
+            var n = typeof raw.claps === 'number' ? raw.claps : parseInt(raw.claps, 10);
+            if (!isNaN(n)) {
+              clapRemote = true;
+              clapTotal = n;
+              showClapCount(clapTotal);
+            }
+          }
+          if (raw && raw.latestDealer) showClapLatest(String(raw.latestDealer), clapRemote ? clapTotal : null);
+        })
+        .catch(function(){});
     } catch (e) {}
   }
   function showToast(msg) {
@@ -1462,8 +1526,20 @@ https://bs-newsletter.vercel.app/test-18.html</div>
   function tapClap(e) {
     var c = 0;
     try { c = parseInt(localStorage.getItem('bs18_claps') || '0', 10) + 1; localStorage.setItem('bs18_claps', String(c)); } catch (err) { c++; }
-    var el = document.getElementById('clapCount');
-    if (el) el.textContent = c;
+    if (clapRemote) { clapTotal += 1; showClapCount(clapTotal); } else { showClapCount(c); }
+    var clapDealer = '';
+    try {
+      var tInp = document.getElementById('attDealerTop');
+      var bInp = document.getElementById('attDealer');
+      clapDealer = String((tInp && tInp.value) || (bInp && bInp.value) || '').trim();
+    } catch (e2) {}
+    if (!clapDealer) clapDealer = '전국 대리점';
+    showClapLatest(clapDealer, clapRemote ? clapTotal : c);
+    var toBarBtn = document.getElementById('toClapBar');
+    if (toBarBtn) toBarBtn.style.display = 'inline-flex';
+    try {
+      fetch(API_URL + '?action=clap&issue=18&dealer=' + encodeURIComponent(clapDealer) + '&ts=' + encodeURIComponent(new Date().toISOString()), { method: 'GET', mode: 'no-cors' }).catch(function(){});
+    } catch (err2) {}
     var emojis = ['👏', '🔥', '💪', '🏆', '🎉'];
     var pop = document.createElement('span');
     pop.className = 'clap-pop';
@@ -1600,6 +1676,7 @@ https://bs-newsletter.vercel.app/test-18.html</div>
       var cc = document.getElementById('clapCount');
       if (cc && savedClaps > 0) cc.textContent = savedClaps;
     } catch (e) {}
+    loadClapTotal();
 
     var bar = document.getElementById('scroll-progress');
     var heroBg = document.getElementById('heroBgLayer');
